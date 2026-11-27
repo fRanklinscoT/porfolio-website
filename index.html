@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Della Brent Raolane — Founder, CEO & Lead Systems Architect at Illumidev Solutions. Full-Stack, Backend & Cloud Engineer." />
-  <title>Della Brent Raolane — Systems Architect &amp; Full-Stack Engineer</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -17,1398 +15,209 @@
             sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
             mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
           },
-          colors: {
-            surface: '#171717',
-            card: '#262626',
-            accent: '#f59e0b',
-          },
         },
       },
     };
   </script>
-  <style>
-    :root {
-      color-scheme: dark;
+  <title>Della Raolane | Full-Stack Engineer</title>
+  <style type="text/tailwindcss">
+    .badge {
+      @apply inline-flex items-center px-2.5 py-1 rounded-md font-mono text-xs font-medium tracking-tight border border-neutral-700;
     }
-
-    /* Architectural Blueprint Grid */
-    .bg-blueprint {
-      background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-      background-size: 40px 40px;
+    .badge-backend {
+      @apply bg-neutral-900 text-neutral-100;
     }
-
-    .bg-dot-matrix {
-      background-image: radial-gradient(rgba(245, 158, 11, 0.14) 1px, transparent 1px);
-      background-size: 20px 20px;
+    .badge-frontend {
+      @apply bg-neutral-900 text-neutral-100;
     }
-
-    /* Mouse-Tracking Spotlight Cards */
-    .spotlight-card {
-      position: relative;
-      overflow: hidden;
+    .badge-data {
+      @apply bg-neutral-900 text-neutral-100;
     }
-
-    .spotlight-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      background: radial-gradient(
-        520px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-        rgba(245, 158, 11, 0.11),
-        transparent 45%
-      );
-      opacity: 0;
-      transition: opacity 0.35s ease;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .spotlight-card:hover::before {
-      opacity: 1;
-    }
-
-    .spotlight-card > * {
-      position: relative;
-      z-index: 2;
-    }
-
-    /* Scroll Reveal Animations */
-    .reveal {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .reveal.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Subtle SVG Motion */
-    @keyframes scanline {
-      0%, 100% { transform: translateY(0px); opacity: 0.45; }
-      50% { transform: translateY(28px); opacity: 1; }
-    }
-
-    @keyframes dashFlow {
-      to { stroke-dashoffset: -24; }
-    }
-
-    @keyframes pingSlow {
-      0% { transform: scale(1); opacity: 0.7; }
-      75%, 100% { transform: scale(2.1); opacity: 0; }
-    }
-
-    .animate-scan {
-      animation: scanline 2.8s ease-in-out infinite;
-    }
-
-    .animate-flow {
-      stroke-dasharray: 4 4;
-      animation: dashFlow 1.6s linear infinite;
-    }
-
-    .animate-ping-slow {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: pingSlow 2.6s cubic-bezier(0, 0, 0.2, 1) infinite;
-    }
-
-    /* Active Navigation Pill */
-    .nav-link.active {
-      color: #f59e0b;
-    }
-
-    .nav-link.active::after {
-      width: 100%;
-    }
-
-    .nav-link {
-      position: relative;
-    }
-
-    .nav-link::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: -4px;
-      height: 2px;
-      width: 0;
-      background-color: #f59e0b;
-      transition: width 0.25s ease;
-    }
-
-    .nav-link:hover::after {
-      width: 100%;
+    .badge-tools {
+      @apply bg-neutral-900 text-neutral-100;
     }
   </style>
 </head>
-<body class="bg-[#171717] text-neutral-300 font-sans antialiased selection:bg-[#f59e0b] selection:text-[#171717] overflow-x-hidden">
-
-  <!-- Top Scroll Progress Bar -->
-  <div class="fixed top-0 left-0 right-0 h-[2px] z-[60] bg-transparent pointer-events-none">
-    <div id="scroll-progress" class="h-full w-0 bg-[#f59e0b] transition-[width] duration-75 ease-out"></div>
-  </div>
-
-  <!-- Ambient Top Glow -->
-  <div class="fixed inset-x-0 top-0 h-[520px] pointer-events-none overflow-hidden -z-10" aria-hidden="true">
-    <div class="absolute inset-0 bg-blueprint [mask-image:radial-gradient(ellipse_75%_65%_at_50%_0%,#000_55%,transparent_100%)]"></div>
-    <div class="absolute -top-36 left-1/2 -translate-x-1/2 w-[740px] h-[340px] rounded-full bg-[#f59e0b]/[0.07] blur-[120px]"></div>
-  </div>
-
-  <!-- Sticky Navbar -->
-  <header class="sticky top-0 z-50 bg-[#171717]/80 backdrop-blur-xl border-b border-neutral-800/90">
-    <nav class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between" aria-label="Primary Navigation">
-      <!-- Brand Logo -->
-      <a href="#top" class="group flex items-center gap-3 focus:outline-none focus:ring-2 focus:ring-[#f59e0b] rounded-lg px-1 -ml-1">
-        <span class="relative flex h-8 w-8 items-center justify-center rounded-lg bg-[#262626] border border-neutral-700 group-hover:border-[#f59e0b] transition-colors">
-          <svg class="w-4 h-4 text-[#f59e0b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" />
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 12l8-4.5M12 12v9M12 12L4 7.5" />
-          </svg>
-        </span>
-        <span class="flex flex-col leading-none">
-          <span class="text-white font-semibold tracking-tight text-sm sm:text-base">Della Raolane</span>
-          <span class="font-mono text-[10px] text-neutral-400 tracking-wider uppercase mt-0.5">Systems Architect</span>
-        </span>
-      </a>
-
-      <!-- Desktop Links -->
-      <div class="hidden md:flex items-center gap-8 text-sm font-medium">
-        <a href="#about" data-nav="about" class="nav-link text-neutral-300 hover:text-white transition-colors">About</a>
-        <a href="#projects" data-nav="projects" class="nav-link text-neutral-300 hover:text-white transition-colors">Projects</a>
-        <a href="#stack" data-nav="stack" class="nav-link text-neutral-300 hover:text-white transition-colors">Stack</a>
-        <a href="#contact" data-nav="contact" class="nav-link text-neutral-300 hover:text-white transition-colors">Contact</a>
-        <a
-          href="mailto:dellabrentraolane@gmail.com"
-          class="ml-2 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#262626] text-white text-xs font-semibold border border-neutral-700 hover:border-[#f59e0b] hover:text-[#f59e0b] transition-all duration-200"
-        >
-          <span class="w-1.5 h-1.5 rounded-full bg-[#f59e0b] animate-pulse" aria-hidden="true"></span>
-          <span>Get in Touch</span>
-        </a>
+<body class="bg-neutral-900 text-neutral-300 font-sans antialiased leading-relaxed selection:bg-amber-500 selection:text-neutral-950">
+  <nav class="fixed top-0 inset-x-0 bg-neutral-800/95 backdrop-blur border-b border-neutral-700/80 px-6 py-3.5 z-50">
+    <div class="max-w-6xl mx-auto flex justify-between items-center">
+      <a href="#hero" class="text-lg sm:text-xl font-bold tracking-tight text-white">Della Raolane</a>
+      <div class="hidden md:flex items-center space-x-6 text-sm font-medium text-neutral-300">
+        <a href="#about" class="hover:text-amber-400 transition-colors">About</a>
+        <a href="#projects" class="hover:text-amber-400 transition-colors">Projects</a>
+        <a href="#tech-stack" class="hover:text-amber-400 transition-colors">Stack</a>
+        <a href="#contact" class="hover:text-amber-400 transition-colors">Contact</a>
       </div>
-
-      <!-- Mobile Menu Toggle -->
-      <button
-        id="mobile-menu-btn"
-        type="button"
-        class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-neutral-300 hover:text-white bg-[#262626] border border-neutral-700 hover:border-[#f59e0b] transition-colors focus:outline-none focus:ring-2 focus:ring-[#f59e0b]"
-        aria-controls="mobile-menu"
-        aria-expanded="false"
-        aria-label="Toggle navigation menu"
-      >
-        <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-        <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      <button id="mobile-menu" type="button" class="md:hidden text-neutral-200 hover:text-amber-400 focus:outline-none" aria-label="Toggle menu">
+        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+          <path fill-rule="evenodd" d="M4 5h16a1 1 0 0 1 0 2H4a1 1 0 0 1 0-2zm0 6h16a1 1 0 0 1 0 2H4a1 1 0 0 1 0-2zm0 6h16a1 1 0 0 1 0 2H4a1 1 0 0 1 0-2z"/>
         </svg>
       </button>
-    </nav>
-
-    <!-- Mobile Navigation Panel -->
-    <div id="mobile-menu" class="hidden md:hidden border-t border-neutral-800 bg-[#171717]/95 backdrop-blur-xl">
-      <div class="max-w-6xl mx-auto px-6 py-4 flex flex-col gap-1.5 text-sm font-medium">
-        <a href="#about" class="mobile-nav-link flex items-center justify-between py-2.5 px-3 rounded-lg text-neutral-300 hover:text-white hover:bg-[#262626] transition-colors">
-          <span>About</span>
-          <span class="font-mono text-xs text-neutral-500">01</span>
-        </a>
-        <a href="#projects" class="mobile-nav-link flex items-center justify-between py-2.5 px-3 rounded-lg text-neutral-300 hover:text-white hover:bg-[#262626] transition-colors">
-          <span>Projects</span>
-          <span class="font-mono text-xs text-neutral-500">02</span>
-        </a>
-        <a href="#stack" class="mobile-nav-link flex items-center justify-between py-2.5 px-3 rounded-lg text-neutral-300 hover:text-white hover:bg-[#262626] transition-colors">
-          <span>Stack</span>
-          <span class="font-mono text-xs text-neutral-500">03</span>
-        </a>
-        <a href="#contact" class="mobile-nav-link flex items-center justify-between py-2.5 px-3 rounded-lg text-neutral-300 hover:text-white hover:bg-[#262626] transition-colors">
-          <span>Contact</span>
-          <span class="font-mono text-xs text-neutral-500">04</span>
-        </a>
-        <a href="mailto:dellabrentraolane@gmail.com" class="mt-2 py-2.5 px-3 rounded-lg bg-[#f59e0b] text-[#171717] font-semibold text-center">
-          Email Della
-        </a>
-      </div>
     </div>
-  </header>
+  </nav>
 
-  <main id="top" class="max-w-6xl mx-auto px-6">
-
-    <!-- Hero Section -->
-    <section class="pt-16 pb-20 sm:pt-24 sm:pb-28 border-b border-neutral-800/80">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-
-        <!-- Hero Left: Identity & CTAs -->
-        <div class="lg:col-span-7">
-          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#262626] border border-neutral-700 text-xs font-mono text-neutral-300 mb-7">
-            <span class="relative flex h-2 w-2" aria-hidden="true">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#f59e0b] opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-2 w-2 bg-[#f59e0b]"></span>
-            </span>
-            <span>Illumidev Solutions &middot; South Africa</span>
-          </div>
-
-          <h1 class="text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight leading-[1.08] text-white">
-            Della Brent
-            <span class="block text-transparent bg-clip-text bg-gradient-to-r from-white via-neutral-200 to-[#f59e0b]">
-              Raolane
-            </span>
-          </h1>
-
-          <p class="mt-5 text-base sm:text-lg font-semibold text-[#f59e0b] tracking-tight">
-             Lead Systems Architect — Illumidev Solutions
-          </p>
-
-          <p class="mt-5 text-base sm:text-lg text-neutral-300 leading-relaxed max-w-2xl">
-            Full-Stack, Backend &amp; Cloud Engineer architecting offline-first SaaS platforms, geospatial tracking systems, and local AI workflows. I design production infrastructure from schema to interface—built to hold up under real-world operational constraints.
-          </p>
-
-          <!-- CTAs -->
-          <div class="mt-9 flex flex-wrap items-center gap-4">
-            <a
-              href="#projects"
-              class="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#f59e0b] text-[#171717] font-semibold text-sm hover:bg-amber-400 transition-all duration-200 shadow-[0_0_25px_rgba(245,158,11,0.22)] hover:shadow-[0_0_32px_rgba(245,158,11,0.38)] focus:outline-none focus:ring-2 focus:ring-[#f59e0b] focus:ring-offset-2 focus:ring-offset-[#171717]"
-            >
-              <span>View Projects</span>
-              <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-              </svg>
-            </a>
-
-            <a
-              href="#contact"
-              class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#262626] text-white font-semibold text-sm border border-neutral-700 hover:border-[#f59e0b] hover:text-[#f59e0b] transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#f59e0b] focus:ring-offset-2 focus:ring-offset-[#171717]"
-            >
-              <span>Contact Me</span>
-            </a>
-
-            <a
-              href="https://github.com/fRanklinscoT"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-[#262626] text-neutral-300 border border-neutral-700 hover:border-[#f59e0b] hover:text-[#f59e0b] transition-colors"
-              aria-label="GitHub Profile"
-            >
-              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
-              </svg>
-            </a>
-          </div>
-
-          <!-- Domain Tags Strip -->
-          <div class="mt-10 pt-7 border-t border-neutral-800/80 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-mono text-neutral-400">
-            <span class="flex items-center gap-2"><span class="text-[#f59e0b]">//</span> Offline-First SaaS</span>
-            <span class="flex items-center gap-2"><span class="text-[#f59e0b]">//</span> PostGIS &amp; Spatial Systems</span>
-            <span class="flex items-center gap-2"><span class="text-[#f59e0b]">//</span> Local LLM Workflows</span>
-          </div>
-        </div>
-
-        <!-- Hero Right: Interactive Systems Blueprint Console -->
-        <div class="lg:col-span-5">
-          <div class="spotlight-card rounded-2xl bg-[#262626] border border-neutral-700 shadow-2xl">
-            <!-- Console Header -->
-            <div class="px-4 py-3 border-b border-neutral-700/80 flex items-center justify-between bg-[#1f1f1f]">
-              <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-neutral-600"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-neutral-600"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-[#f59e0b]"></span>
-                <span class="ml-2 font-mono text-[11px] text-neutral-400">architect.blueprint</span>
-              </div>
-              <div class="flex items-center gap-1 bg-[#171717] p-0.5 rounded-lg border border-neutral-700/80" role="tablist" aria-label="Architecture Console Tabs">
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected="true"
-                  data-console-tab="topology"
-                  class="console-tab-btn px-2.5 py-1 rounded-md font-mono text-[11px] font-medium bg-[#f59e0b] text-[#171717] transition-colors"
-                >
-                  Topology
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected="false"
-                  data-console-tab="profile"
-                  class="console-tab-btn px-2.5 py-1 rounded-md font-mono text-[11px] font-medium text-neutral-400 hover:text-white transition-colors"
-                >
-                  Config
-                </button>
-              </div>
-            </div>
-
-            <!-- Tab Panel 1: Interactive SVG Systems Topology -->
-            <div id="console-panel-topology" class="p-5 sm:p-6 bg-dot-matrix">
-              <div class="flex items-center justify-between mb-4">
-                <span class="font-mono text-[11px] uppercase tracking-wider text-neutral-400">Reference Architecture</span>
-                <span class="inline-flex items-center gap-1.5 font-mono text-[10px] text-[#f59e0b] px-2 py-0.5 rounded bg-[#f59e0b]/10 border border-[#f59e0b]/30">
-                  <span class="w-1.5 h-1.5 rounded-full bg-[#f59e0b]"></span>
-                  RESILIENT
-                </span>
-              </div>
-
-              <svg viewBox="0 0 360 220" class="w-full h-auto" role="img" aria-label="Distributed Systems Architecture Diagram">
-                <!-- Connecting Data Streams -->
-                <path d="M90 52 H148" stroke="#525252" stroke-width="1.5" />
-                <path d="M90 52 H148" stroke="#f59e0b" stroke-width="1.5" class="animate-flow" />
-
-                <path d="M90 110 H148" stroke="#525252" stroke-width="1.5" />
-                <path d="M90 110 H148" stroke="#f59e0b" stroke-width="1.5" class="animate-flow" />
-
-                <path d="M212 81 H268" stroke="#525252" stroke-width="1.5" />
-                <path d="M212 81 H268" stroke="#f59e0b" stroke-width="1.5" class="animate-flow" />
-
-                <path d="M180 120 V156" stroke="#525252" stroke-width="1.5" />
-                <path d="M180 120 V156" stroke="#f59e0b" stroke-width="1.5" class="animate-flow" />
-
-                <!-- Client Edge Nodes -->
-                <rect x="10" y="28" width="80" height="46" rx="8" fill="#171717" stroke="#404040" stroke-width="1.2" />
-                <text x="50" y="48" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="10" font-weight="600">Flutter Edge</text>
-                <text x="50" y="62" text-anchor="middle" fill="#a3a3a3" font-family="JetBrains Mono, monospace" font-size="8">Offline Queue</text>
-
-                <rect x="10" y="87" width="80" height="46" rx="8" fill="#171717" stroke="#404040" stroke-width="1.2" />
-                <text x="50" y="107" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="10" font-weight="600">React Vite</text>
-                <text x="50" y="121" text-anchor="middle" fill="#a3a3a3" font-family="JetBrains Mono, monospace" font-size="8">Multi-Tenant</text>
-
-                <!-- Central API Core -->
-                <rect x="148" y="42" width="64" height="78" rx="10" fill="#171717" stroke="#f59e0b" stroke-width="1.5" />
-                <circle cx="180" cy="64" r="5" fill="#f59e0b" />
-                <circle cx="180" cy="64" r="5" fill="#f59e0b" class="animate-ping-slow" />
-                <text x="180" y="88" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="10" font-weight="700">DRF /</text>
-                <text x="180" y="101" text-anchor="middle" fill="#f59e0b" font-family="JetBrains Mono, monospace" font-size="8.5">API Core</text>
-
-                <!-- Data & Storage Cluster -->
-                <rect x="268" y="34" width="82" height="94" rx="8" fill="#171717" stroke="#404040" stroke-width="1.2" />
-                <text x="309" y="55" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="10" font-weight="600">Data Layer</text>
-                <rect x="278" y="64" width="62" height="16" rx="4" fill="#262626" />
-                <text x="309" y="75" text-anchor="middle" fill="#d4d4d4" font-family="JetBrains Mono, monospace" font-size="7.5">PostGIS / PG</text>
-                <rect x="278" y="84" width="62" height="16" rx="4" fill="#262626" />
-                <text x="309" y="95" text-anchor="middle" fill="#d4d4d4" font-family="JetBrains Mono, monospace" font-size="7.5">Redis Cache</text>
-                <rect x="278" y="104" width="62" height="16" rx="4" fill="#262626" />
-                <text x="309" y="115" text-anchor="middle" fill="#d4d4d4" font-family="JetBrains Mono, monospace" font-size="7.5">Cloudflare R2</text>
-
-                <!-- Local AI & Vector Layer -->
-                <rect x="92" y="156" width="176" height="46" rx="8" fill="#171717" stroke="#404040" stroke-width="1.2" />
-                <text x="180" y="176" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="10" font-weight="600">Local AI &amp; Vector Memory</text>
-                <text x="180" y="190" text-anchor="middle" fill="#f59e0b" font-family="JetBrains Mono, monospace" font-size="8">Ollama &middot; llama.cpp &middot; Qdrant</text>
-              </svg>
-
-              <div class="mt-4 pt-4 border-t border-neutral-700/70 grid grid-cols-3 gap-2 text-center">
-                <div class="p-2 rounded-lg bg-[#171717] border border-neutral-700/70">
-                  <div class="font-mono text-xs font-semibold text-white">14+</div>
-                  <div class="text-[10px] text-neutral-400 mt-0.5">Interns Led</div>
-                </div>
-                <div class="p-2 rounded-lg bg-[#171717] border border-neutral-700/70">
-                  <div class="font-mono text-xs font-semibold text-[#f59e0b]">4 Core</div>
-                  <div class="text-[10px] text-neutral-400 mt-0.5">SaaS Systems</div>
-                </div>
-                <div class="p-2 rounded-lg bg-[#171717] border border-neutral-700/70">
-                  <div class="font-mono text-xs font-semibold text-white">POPIA</div>
-                  <div class="text-[10px] text-neutral-400 mt-0.5">Compliant</div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Tab Panel 2: Architect Config Snippet -->
-            <div id="console-panel-profile" class="hidden p-5 sm:p-6 font-mono text-xs leading-6 bg-[#1b1b1b]">
-              <pre class="overflow-x-auto text-neutral-300"><code><span class="text-neutral-500">// illumidev.architect.ts</span>
-<span class="text-[#f59e0b]">export const</span> <span class="text-white">architect</span> = {
-  <span class="text-neutral-400">name:</span> <span class="text-amber-300">"Della Brent Raolane"</span>,
-  <span class="text-neutral-400">role:</span> <span class="text-amber-300">"Founder, CEO &amp; Lead Architect"</span>,
-  <span class="text-neutral-400">org:</span>  <span class="text-amber-300">"Illumidev Solutions (Pty) Ltd"</span>,
-  <span class="text-neutral-400">education:</span> <span class="text-amber-300">"TUT — Computer Science"</span>,
-  <span class="text-neutral-400">mentorship:</span> <span class="text-white">14</span>,
-  <span class="text-neutral-400">focus:</span> [
-    <span class="text-amber-300">"Offline-First SaaS"</span>,
-    <span class="text-amber-300">"Geospatial &amp; PostGIS"</span>,
-    <span class="text-amber-300">"Backend Security &amp; APIs"</span>,
-    <span class="text-amber-300">"Local LLM Pipelines"</span>
-  ],
-  <span class="text-neutral-400">priorTeams:</span> [<span class="text-amber-300">"Cybaug"</span>, <span class="text-amber-300">"ICEP"</span>, <span class="text-amber-300">"RYNtech"</span>]
-};</code></pre>
-            </div>
-          </div>
-        </div>
-
+  <main class="pt-24 px-6">
+    <section id="hero" class="max-w-4xl mx-auto text-center py-14 sm:py-20">
+      <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.12]">
+        Della Brent Raolane
+      </h1>
+      <h2 class="mt-3 text-lg sm:text-xl font-semibold tracking-tight text-amber-400">
+        Founder, CEO &amp; Lead Systems Architect — Illumidev Solutions
+      </h2>
+      <p class="mt-5 max-w-2xl mx-auto text-base sm:text-lg text-neutral-300 leading-relaxed">
+        Full-Stack, Backend &amp; Cloud Engineer architecting offline-first SaaS platforms, geospatial tracking systems, and local AI workflows.
+      </p>
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+        <a href="#projects" class="px-6 py-3 bg-amber-500 text-neutral-950 text-sm font-semibold rounded-lg hover:bg-amber-400 transition-colors">
+          View Projects
+        </a>
+        <a href="mailto:dellabrentraolane@gmail.com" class="px-6 py-3 border border-amber-500/80 text-amber-400 text-sm font-semibold rounded-lg hover:bg-amber-500 hover:text-neutral-950 transition-colors">
+          Contact Me
+        </a>
       </div>
     </section>
 
-    <!-- About Section (Bento Grid) -->
-    <section id="about" class="py-20 sm:py-28 scroll-mt-16 border-b border-neutral-800/80">
-      <div class="reveal mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <p class="font-mono text-xs uppercase tracking-widest text-[#f59e0b] mb-2">01 // About</p>
-          <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Built from first principles.</h2>
+    <section id="about" class="max-w-5xl mx-auto py-14 border-t border-neutral-800">
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-4">About Me</h2>
+      <p class="max-w-3xl text-base text-neutral-300 leading-relaxed">
+        Computer Science graduate from Tshwane University of Technology (TUT) and founder of Illumidev Solutions (Pty) Ltd, where I lead systems architecture and mentor a cohort of 14 software development interns. With hands-on engineering experience across backend security, API design, and full-stack delivery at Cybaug, ICEP, and RYNtech Solutions, I focus on building resilient, real-world software from the ground up.
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-10">
+        <div class="bg-neutral-800/80 border border-neutral-700/70 rounded-xl p-5 text-center">
+          <p class="text-3xl font-extrabold tracking-tight text-white">14+</p>
+          <p class="mt-1 text-sm font-medium text-neutral-400">Interns Mentored</p>
         </div>
-        <p class="font-mono text-xs text-neutral-400">Founder &middot; Mentor &middot; Systems Engineer</p>
+        <div class="bg-neutral-800/80 border border-neutral-700/70 rounded-xl p-5 text-center">
+          <p class="text-3xl font-extrabold tracking-tight text-white">4+</p>
+          <p class="mt-1 text-sm font-medium text-neutral-400">Core Platforms Architected</p>
+        </div>
+        <div class="bg-neutral-800/80 border border-neutral-700/70 rounded-xl p-5 text-center">
+          <p class="text-3xl font-extrabold tracking-tight text-amber-400">TUT</p>
+          <p class="mt-1 text-sm font-medium text-neutral-400">Computer Science Graduate</p>
+        </div>
       </div>
+    </section>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-
-        <!-- Main Bio Bento Card -->
-        <div class="reveal spotlight-card lg:col-span-7 p-7 sm:p-8 rounded-2xl bg-[#262626] border border-neutral-700 flex flex-col justify-between">
+    <section id="projects" class="max-w-6xl mx-auto py-14 border-t border-neutral-800">
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-8">Selected Projects</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <article class="bg-neutral-800 border border-neutral-700/80 p-6 rounded-xl flex flex-col justify-between hover:border-amber-500/50 transition-colors">
           <div>
-            <div class="inline-flex items-center gap-2 font-mono text-xs text-[#f59e0b] mb-5">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" />
-              </svg>
-              <span>Engineering Background</span>
-            </div>
-            <p class="text-base sm:text-lg text-white leading-relaxed font-medium">
-              Computer Science graduate from Tshwane University of Technology (TUT) and founder of Illumidev Solutions (Pty) Ltd, where I lead systems architecture and mentor a cohort of 14 software development interns.
+            <h3 class="text-lg font-bold tracking-tight text-white leading-snug">IllumiNexus (IllumiEclocker)</h3>
+            <p class="mt-2.5 text-sm text-neutral-300 leading-relaxed">
+              Offline-capable geofenced workforce attendance and spatial tracking platform with automated time-tracking workflows.
             </p>
-            <p class="mt-4 text-sm sm:text-base text-neutral-300 leading-relaxed">
-              With hands-on engineering experience across backend security, API design, and full-stack delivery at Cybaug, ICEP, and RYNtech Solutions, I focus on building resilient, real-world software from the ground up.
-            </p>
-          </div>
-
-          <div class="mt-8 pt-6 border-t border-neutral-700/80">
-            <p class="font-mono text-[11px] uppercase tracking-wider text-neutral-400 mb-3">Engineering Track Record</p>
-            <div class="flex flex-wrap gap-2">
-              <span class="px-3 py-1.5 rounded-lg bg-[#171717] border border-neutral-700 text-xs font-medium text-white">Illumidev Solutions</span>
-              <span class="px-3 py-1.5 rounded-lg bg-[#171717] border border-neutral-700 text-xs font-medium text-neutral-300">Cybaug</span>
-              <span class="px-3 py-1.5 rounded-lg bg-[#171717] border border-neutral-700 text-xs font-medium text-neutral-300">ICEP</span>
-              <span class="px-3 py-1.5 rounded-lg bg-[#171717] border border-neutral-700 text-xs font-medium text-neutral-300">RYNtech Solutions</span>
+            <div class="mt-4 flex flex-wrap gap-1.5">
+              <span class="badge badge-backend">Django, GeoDjango</span>
+              <span class="badge badge-frontend">Flutter</span>
+              <span class="badge badge-data">PostgreSQL, PostGIS</span>
+              <span class="badge badge-tools">Redis, Mapbox</span>
             </div>
           </div>
-        </div>
-
-        <!-- Stats & Pillars Column -->
-        <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-2 gap-5">
-          <!-- Stat 1 -->
-          <div class="reveal spotlight-card p-6 rounded-2xl bg-[#262626] border border-neutral-700 hover:border-[#f59e0b]/60 transition-colors flex flex-col justify-between">
-            <div class="w-9 h-9 rounded-lg bg-[#171717] border border-neutral-700 flex items-center justify-center text-[#f59e0b] mb-4">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" />
-              </svg>
-            </div>
-            <div>
-              <div class="text-3xl font-extrabold text-white tracking-tight">14+</div>
-              <div class="mt-1 text-xs sm:text-sm text-neutral-300 font-medium">Interns Mentored</div>
-            </div>
-          </div>
-
-          <!-- Stat 2 -->
-          <div class="reveal spotlight-card p-6 rounded-2xl bg-[#262626] border border-neutral-700 hover:border-[#f59e0b]/60 transition-colors flex flex-col justify-between">
-            <div class="w-9 h-9 rounded-lg bg-[#171717] border border-neutral-700 flex items-center justify-center text-[#f59e0b] mb-4">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M6.429 9.75L2.25 12l4.179 2.25m0-4.5l5.571 3 5.571-3m-11.142 0L2.25 7.5 12 2.25l9.75 5.25-4.179 2.25m0 0L21.75 12l-4.179 2.25m0 0l4.179 2.25L12 21.75 2.25 16.5l4.179-2.25m11.142 0l-5.571 3-5.571-3" />
-              </svg>
-            </div>
-            <div>
-              <div class="text-3xl font-extrabold text-white tracking-tight">4+</div>
-              <div class="mt-1 text-xs sm:text-sm text-neutral-300 font-medium">Core Platforms Architected</div>
-            </div>
-          </div>
-
-          <!-- Stat 3: Wide Academic Credential Card -->
-          <div class="reveal spotlight-card sm:col-span-1 lg:col-span-2 p-6 rounded-2xl bg-[#262626] border border-neutral-700 hover:border-[#f59e0b]/60 transition-colors flex flex-col justify-between">
-            <div class="flex items-center justify-between gap-3 mb-4">
-              <div class="w-9 h-9 rounded-lg bg-[#171717] border border-neutral-700 flex items-center justify-center text-[#f59e0b]">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5" />
-                </svg>
-              </div>
-              <span class="font-mono text-[11px] px-2.5 py-1 rounded-full bg-[#f59e0b]/10 text-[#f59e0b] border border-[#f59e0b]/30">Credential</span>
-            </div>
-            <div>
-              <div class="text-xl font-bold text-white tracking-tight">TUT Computer Science Graduate</div>
-              <p class="mt-1.5 text-xs text-neutral-400 leading-relaxed">
-                Tshwane University of Technology — specialized in systems design, backend security, and scalable full-stack architecture.
-              </p>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects" class="py-20 sm:py-28 scroll-mt-16 border-b border-neutral-800/80">
-      <div class="reveal mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
-        <div>
-          <p class="font-mono text-xs uppercase tracking-widest text-[#f59e0b] mb-2">02 // Selected Work</p>
-          <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Architected Platforms</h2>
-        </div>
-
-        <!-- Interactive Category Filters -->
-        <div class="inline-flex flex-wrap items-center gap-2 p-1 rounded-xl bg-[#262626] border border-neutral-700" role="group" aria-label="Filter projects by category">
-          <button type="button" data-filter="all" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#f59e0b] text-[#171717] transition-all">
-            All Systems (4)
-          </button>
-          <button type="button" data-filter="offline" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium text-neutral-300 hover:text-white transition-all">
-            Offline-First &amp; Mobile
-          </button>
-          <button type="button" data-filter="enterprise" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium text-neutral-300 hover:text-white transition-all">
-            Enterprise &amp; SaaS
-          </button>
-        </div>
-      </div>
-
-      <!-- Responsive 2-Column Project Grid -->
-      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-
-        <!-- Project 1: IllumiNexus -->
-        <article data-category="offline" class="project-card reveal spotlight-card group flex flex-col rounded-2xl bg-[#262626] border border-neutral-700 hover:border-[#f59e0b]/70 transition-all duration-300">
-          <!-- Custom Inline SVG Architectural Preview -->
-          <div class="relative h-44 bg-[#1b1b1b] border-b border-neutral-700/80 p-5 flex items-center justify-center overflow-hidden bg-blueprint">
-            <span class="absolute top-3.5 left-4 font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-[#262626] border border-neutral-700 text-[#f59e0b]">Geospatial &middot; Offline Sync</span>
-            <svg viewBox="0 0 320 120" class="w-full max-w-[290px] h-auto" aria-hidden="true">
-              <!-- Geofence Polygon -->
-              <polygon points="95,24 220,18 252,72 195,104 82,92" fill="rgba(245,158,11,0.08)" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="5 4" />
-              <!-- Grid Crosshairs -->
-              <line x1="160" y1="10" x2="160" y2="110" stroke="#404040" stroke-width="0.75" />
-              <line x1="55" y1="62" x2="265" y2="62" stroke="#404040" stroke-width="0.75" />
-              <!-- Radar Pulse & Pin -->
-              <circle cx="160" cy="62" r="24" fill="none" stroke="rgba(245,158,11,0.28)" stroke-width="1" />
-              <circle cx="160" cy="62" r="10" fill="rgba(245,158,11,0.2)" class="animate-ping-slow" />
-              <circle cx="160" cy="62" r="5" fill="#f59e0b" />
-              <!-- Corner Nodes -->
-              <circle cx="95" cy="24" r="3" fill="#ffffff" />
-              <circle cx="220" cy="18" r="3" fill="#ffffff" />
-              <circle cx="252" cy="72" r="3" fill="#ffffff" />
-              <circle cx="195" cy="104" r="3" fill="#ffffff" />
-              <circle cx="82" cy="92" r="3" fill="#ffffff" />
-              <!-- Telemetry Tag -->
-              <rect x="206" y="84" width="98" height="22" rx="4" fill="#171717" stroke="#404040" stroke-width="1" />
-              <text x="255" y="98" text-anchor="middle" fill="#d4d4d4" font-family="JetBrains Mono, monospace" font-size="8">ST_Within: TRUE</text>
-            </svg>
-          </div>
-
-          <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
-            <div>
-              <div class="flex items-start justify-between gap-4">
-                <div>
-                  <h3 class="text-xl font-bold text-white group-hover:text-[#f59e0b] transition-colors">
-                    IllumiNexus
-                  </h3>
-                  <p class="font-mono text-xs text-neutral-400 mt-0.5">IllumiEclocker</p>
-                </div>
-                <div class="flex items-center gap-2">
-                  <a
-                    href="https://github.com/fRanklinscoT"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="p-2 rounded-lg bg-[#171717] border border-neutral-700 text-neutral-300 hover:text-[#f59e0b] hover:border-[#f59e0b] transition-colors"
-                    aria-label="IllumiNexus GitHub"
-                  >
-                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                      <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
-                    </svg>
-                  </a>
-                  <a
-                    href="#"
-                    class="p-2 rounded-lg bg-[#171717] border border-neutral-700 text-neutral-300 hover:text-[#f59e0b] hover:border-[#f59e0b] transition-colors"
-                    aria-label="IllumiNexus Live Preview"
-                  >
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
-                    </svg>
-                  </a>
-                </div>
-              </div>
-
-              <p class="mt-4 text-sm text-neutral-300 leading-relaxed">
-                Offline-capable geofenced workforce attendance and spatial tracking platform with automated time-tracking workflows.
-              </p>
-            </div>
-
-            <div class="mt-6 pt-5 border-t border-neutral-700/70 flex flex-wrap gap-2">
-              <span class="px-2.5 py-1 text-[11px] font-mono rounded-md bg-[#171717] text-neutral-300 border border-neutral-700">Flutter</span>
-              <span class="px-2.5 py-1 text-[11px] font-mono rounded-md bg-[#171717] text-neutral-300 border border-neutral-700">Django REST Framework</span>
-              <span class="px-2.5 py-1 text-[11px] font-mono rounded-md bg-[#171717] text-neutral-300 border border-neutral-700">PostgreSQL</span>
-              <span class="px-2.5 py-1 text-[11px] font-mono rounded-md bg-[#171717] text-neutral-300 border border-neutral-700">PostGIS</span>
-              <span class="px-2.5 py-1 text-[11px] font-mono rounded-md bg-[#171717] text-neutral-300 border border-neutral-700">Redis</span>
-              <span class="px-2.5 py-1 text-[11px] font-mono rounded-md bg-[#171717] text-neutral-300 border border-neutral-700">Mapbox</span>
-            </div>
+          <div class="mt-6 pt-3 border-t border-neutral-700/60 flex justify-end">
+            <a href="#" class="text-xs font-semibold uppercase tracking-wider text-amber-400 hover:text-amber-300 transition-colors">View Project &rarr;</a>
           </div>
         </article>
 
-        <!-- Project 2: Project Sparkl -->
-        <article data-category="offline" class="project-card reveal spotlight-card group flex flex-col rounded-2xl bg-[#262626] border border-neutral-700 hover:border-[#f59e0b]/70 transition-all duration-300">
-          <!-- Custom Inline SVG Architectural Preview -->
-          <div class="relative h-44 bg-[#1b1b1b] border-b border-neutral-700/80 p-5 flex items-center justify-center overflow-hidden bg-blueprint">
-            <span class="absolute top-3.5 left-4 font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-[#262626] border border-neutral-700 text-[#f59e0b]">POS SaaS &middot; ALPR Vision</span>
-            <svg viewBox="0 0 320 120" class="w-full max-w-[290px] h-auto" aria-hidden="true">
-              <!-- ALPR Plate Box -->
-              <rect x="44" y="34" width="142" height="48" rx="6" fill="#171717" stroke="#525252" stroke-width="1.5" />
-              <!-- Bounding Corner Brackets -->
-              <path d="M36 46 V26 H56 M194 46 V26 H174 M36 70 V90 H56 M194 70 V90 H174" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" />
-              <!-- Plate Text -->
-              <text x="115" y="63" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" letter-spacing="2">SPK 402 GP</text>
-              <!-- Animated Scanline -->
-              <line x1="46" y1="42" x2="184" y2="42" stroke="#f59e0b" stroke-width="1.5" class="animate-scan" />
-              <!-- Flow Arrow to Payment Terminal -->
-              <path d="M198 58 H228" stroke="#f59e0b" stroke-width="1.5" class="animate-flow" />
-              <!-- Payment Module -->
-              <rect x="228" y="28" width="68" height="60" rx="8" fill="#171717" stroke="#404040" stroke-width="1.2" />
-              <text x="262" y="49" text-anchor="middle" fill="#f59e0b" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600">YOCO / PF</text>
-              <rect x="240" y="57" width="44" height="6" rx="2" fill="#262626" />
-              <rect x="240" y="68" width="32" height="6" rx="2" fill="#262626" />
-              <circle cx="282" cy="71" r="3" fill="#f59e0b" />
-            </svg>
-          </div>
-
-          <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
-            <div>
-              <div class="flex items-start justify-between gap-4">
-                <div>
-                  <h3 class="text-xl font-bold text-white group-hover:text-[#f59e0b] transition-colors">
-                    Project Sparkl
-                  </h3>
-                  <p class="font-mono text-xs text-neutral-400 mt-0.5">Sparkl POS</p>
-                </div>
-                <div class="flex items-center gap-2">
-                  <a
-                    href="https://github.com/fRanklinscoT"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="p-2 rounded-lg bg-[#171717] border border-neutral-700 text-neutral-300 hover:text-[#f59e0b] hover:border-[#f59e0b] transition-colors"
-                    aria-label="Project Sparkl GitHub"
-                  >
-                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                      <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
-                    </svg>
-                  </a>
-                  <a
-                    href="#"
-                    class="p-2 rounded-lg bg-[#171717] border border-neutral-700 text-neutral-300 hover:text-[#f59e0b] hover:border-[#f59e0b] transition-colors"
-                    aria-label="Project Sparkl Live Preview"
-                  >
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
-                    </svg>
-                  </a>
-                </div>
-              </div>
-
-              <p class="mt-4 text-sm text-neutral-300 leading-relaxed">
-                Offline-first car wash Point-of-Sale SaaS featuring Yoco/PayFast payment integrations and automatic license plate recognition (ALPR).
-              </p>
-            </div>
-
-            <div class="mt-6 pt-5 border-t border-neutral-700/70 flex flex-wrap gap-2">
-              <span class="px-2.5 py-1 text-[11px] font-mono rounded-md bg-[#171717] text-neutral-300 border border-neutral-700">Flutter</span>
-              <span class="px-2.5 py-1 text-[11px] font-mono rounded-md bg-[#171717] text-neutral-300 border border-neutral-700">Django REST Framework</span>
-              <span class="px-2.5 py-1 text-[11px] font-mono rounded-md bg-[#171717] text-neutral-300 border border-neutral-700">PostgreSQL</span>
-              <span class="px-2.5 py-1 text-[11px] font-mono rounded-md bg-[#171717] text-neutral-300 border border-neutral-700">ALPR</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 3: AMTS -->
-        <article data-category="enterprise" class="project-card reveal spotlight-card group flex flex-col rounded-2xl bg-[#262626] border border-neutral-700 hover:border-[#f59e0b]/70 transition-all duration-300">
-          <!-- Custom Inline SVG Architectural Preview -->
-          <div class="relative h-44 bg-[#1b1b1b] border-b border-neutral-700/80 p-5 flex items-center justify-center overflow-hidden bg-blueprint">
-            <span class="absolute top-3.5 left-4 font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-[#262626] border border-neutral-700 text-[#f59e0b]">POPIA &middot; GIN JSONB</span>
-            <svg viewBox="0 0 320 120" class="w-full max-w-[290px] h-auto" aria-hidden="true">
-              <!-- Document Node -->
-              <rect x="20" y="28" width="76" height="64" rx="8" fill="#171717" stroke="#404040" stroke-width="1.2" />
-              <text x="58" y="48" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">CV_MASTER</text>
-              <rect x="32" y="56" width="52" height="5" rx="2" fill="#262626" />
-              <rect x="32" y="66" width="38" height="5" rx="2" fill="#262626" />
-              <text x="58" y="83" text-anchor="middle" fill="#f59e0b" font-family="JetBrains Mono, monospace" font-size="7.5">1:1 Upsert</text>
-
-              <!-- Pipe 1 -->
-              <path d="M96 60 H130" stroke="#f59e0b" stroke-width="1.5" class="animate-flow" />
-
-              <!-- GIN Index Shield Node -->
-              <rect x="130" y="22" width="84" height="76" rx="8" fill="#171717" stroke="#f59e0b" stroke-width="1.4" />
-              <text x="172" y="43" text-anchor="middle" fill="#f59e0b" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600">JSONB GIN</text>
-              <rect x="140" y="51" width="64" height="14" rx="3" fill="#262626" />
-              <text x="172" y="61" text-anchor="middle" fill="#d4d4d4" font-family="JetBrains Mono, monospace" font-size="7.5">skills[]</text>
-              <rect x="140" y="70" width="64" height="14" rx="3" fill="#262626" />
-              <text x="172" y="80" text-anchor="middle" fill="#d4d4d4" font-family="JetBrains Mono, monospace" font-size="7.5">auto-purge</text>
-
-              <!-- Pipe 2 -->
-              <path d="M214 60 H242" stroke="#f59e0b" stroke-width="1.5" class="animate-flow" />
-
-              <!-- Cloudflare R2 Bucket -->
-              <rect x="242" y="34" width="60" height="52" rx="8" fill="#171717" stroke="#404040" stroke-width="1.2" />
-              <text x="272" y="57" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="10" font-weight="700">R2</text>
-              <text x="272" y="71" text-anchor="middle" fill="#a3a3a3" font-family="JetBrains Mono, monospace" font-size="7.5">Vault</text>
-            </svg>
-          </div>
-
-          <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
-            <div>
-              <div class="flex items-start justify-between gap-4">
-                <div>
-                  <h3 class="text-xl font-bold text-white group-hover:text-[#f59e0b] transition-colors">
-                    AMTS
-                  </h3>
-                  <p class="font-mono text-xs text-neutral-400 mt-0.5">Applicant Management &amp; Tracking System</p>
-                </div>
-                <div class="flex items-center gap-2">
-                  <a
-                    href="https://github.com/fRanklinscoT"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="p-2 rounded-lg bg-[#171717] border border-neutral-700 text-neutral-300 hover:text-[#f59e0b] hover:border-[#f59e0b] transition-colors"
-                    aria-label="AMTS GitHub"
-                  >
-                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                      <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
-                    </svg>
-                  </a>
-                  <a
-                    href="#"
-                    class="p-2 rounded-lg bg-[#171717] border border-neutral-700 text-neutral-300 hover:text-[#f59e0b] hover:border-[#f59e0b] transition-colors"
-                    aria-label="AMTS Live Preview"
-                  >
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
-                    </svg>
-                  </a>
-                </div>
-              </div>
-
-              <p class="mt-4 text-sm text-neutral-300 leading-relaxed">
-                POPIA-compliant recruitment platform engineered with GIN-indexed JSONB skill extraction and automated CV lifecycle management.
-              </p>
-            </div>
-
-            <div class="mt-6 pt-5 border-t border-neutral-700/70 flex flex-wrap gap-2">
-              <span class="px-2.5 py-1 text-[11px] font-mono rounded-md bg-[#171717] text-neutral-300 border border-neutral-700">React (Vite)</span>
-              <span class="px-2.5 py-1 text-[11px] font-mono rounded-md bg-[#171717] text-neutral-300 border border-neutral-700">Django</span>
-              <span class="px-2.5 py-1 text-[11px] font-mono rounded-md bg-[#171717] text-neutral-300 border border-neutral-700">PostgreSQL</span>
-              <span class="px-2.5 py-1 text-[11px] font-mono rounded-md bg-[#171717] text-neutral-300 border border-neutral-700">Redis</span>
-              <span class="px-2.5 py-1 text-[11px] font-mono rounded-md bg-[#171717] text-neutral-300 border border-neutral-700">Cloudflare R2</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 4: IllumiPrism -->
-        <article data-category="enterprise" class="project-card reveal spotlight-card group flex flex-col rounded-2xl bg-[#262626] border border-neutral-700 hover:border-[#f59e0b]/70 transition-all duration-300">
-          <!-- Custom Inline SVG Architectural Preview -->
-          <div class="relative h-44 bg-[#1b1b1b] border-b border-neutral-700/80 p-5 flex items-center justify-center overflow-hidden bg-blueprint">
-            <span class="absolute top-3.5 left-4 font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-[#262626] border border-neutral-700 text-[#f59e0b]">Headless Multi-Tenant ERP</span>
-            <svg viewBox="0 0 320 120" class="w-full max-w-[290px] h-auto" aria-hidden="true">
-              <!-- Headless Core -->
-              <rect x="20" y="36" width="76" height="48" rx="8" fill="#171717" stroke="#404040" stroke-width="1.2" />
-              <text x="58" y="57" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="9.5" font-weight="600">ERPNext</text>
-              <text x="58" y="71" text-anchor="middle" fill="#a3a3a3" font-family="JetBrains Mono, monospace" font-size="7.5">Frappe API</text>
-
-              <!-- Incoming Beam -->
-              <line x1="96" y1="60" x2="140" y2="60" stroke="#f59e0b" stroke-width="1.5" class="animate-flow" />
-
-              <!-- Prism Triangle -->
-              <polygon points="164,26 192,86 136,86" fill="rgba(245,158,11,0.12)" stroke="#f59e0b" stroke-width="1.6" />
-              <circle cx="164" cy="64" r="3.5" fill="#f59e0b" />
-
-              <!-- Split Tenant Streams -->
-              <path d="M180 54 L232 30" stroke="#f59e0b" stroke-width="1.3" class="animate-flow" />
-              <path d="M184 62 L232 62" stroke="#f59e0b" stroke-width="1.3" class="animate-flow" />
-              <path d="M180 70 L232 94" stroke="#f59e0b" stroke-width="1.3" class="animate-flow" />
-
-              <!-- Tenant Workspaces -->
-              <rect x="232" y="18" width="68" height="22" rx="5" fill="#171717" stroke="#404040" stroke-width="1" />
-              <text x="266" y="32" text-anchor="middle" fill="#d4d4d4" font-family="JetBrains Mono, monospace" font-size="7.5">Tenant_01</text>
-
-              <rect x="232" y="51" width="68" height="22" rx="5" fill="#171717" stroke="#404040" stroke-width="1" />
-              <text x="266" y="65" text-anchor="middle" fill="#d4d4d4" font-family="JetBrains Mono, monospace" font-size="7.5">Tenant_02</text>
-
-              <rect x="232" y="84" width="68" height="22" rx="5" fill="#171717" stroke="#404040" stroke-width="1" />
-              <text x="266" y="98" text-anchor="middle" fill="#d4d4d4" font-family="JetBrains Mono, monospace" font-size="7.5">Incubator</text>
-            </svg>
-          </div>
-
-          <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
-            <div>
-              <div class="flex items-start justify-between gap-4">
-                <div>
-                  <h3 class="text-xl font-bold text-white group-hover:text-[#f59e0b] transition-colors">
-                    IllumiPrism
-                  </h3>
-                  <p class="font-mono text-xs text-neutral-400 mt-0.5">Multi-Tenant ERP Platform</p>
-                </div>
-                <div class="flex items-center gap-2">
-                  <a
-                    href="https://github.com/fRanklinscoT"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="p-2 rounded-lg bg-[#171717] border border-neutral-700 text-neutral-300 hover:text-[#f59e0b] hover:border-[#f59e0b] transition-colors"
-                    aria-label="IllumiPrism GitHub"
-                  >
-                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                      <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
-                    </svg>
-                  </a>
-                  <a
-                    href="#"
-                    class="p-2 rounded-lg bg-[#171717] border border-neutral-700 text-neutral-300 hover:text-[#f59e0b] hover:border-[#f59e0b] transition-colors"
-                    aria-label="IllumiPrism Live Preview"
-                  >
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
-                    </svg>
-                  </a>
-                </div>
-              </div>
-
-              <p class="mt-4 text-sm text-neutral-300 leading-relaxed">
-                Headless multi-tenant ERP platform designed for small businesses and incubator ecosystems.
-              </p>
-            </div>
-
-            <div class="mt-6 pt-5 border-t border-neutral-700/70 flex flex-wrap gap-2">
-              <span class="px-2.5 py-1 text-[11px] font-mono rounded-md bg-[#171717] text-neutral-300 border border-neutral-700">React (Vite)</span>
-              <span class="px-2.5 py-1 text-[11px] font-mono rounded-md bg-[#171717] text-neutral-300 border border-neutral-700">Frappe</span>
-              <span class="px-2.5 py-1 text-[11px] font-mono rounded-md bg-[#171717] text-neutral-300 border border-neutral-700">ERPNext Headless API</span>
-            </div>
-          </div>
-        </article>
-
-      </div>
-
-      <!-- AI-Generated Portfolio Variants Showcase -->
-      <div class="reveal mt-12 pt-10 border-t border-neutral-800/80">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+        <article class="bg-neutral-800 border border-neutral-700/80 p-6 rounded-xl flex flex-col justify-between hover:border-amber-500/50 transition-colors">
           <div>
-            <p class="font-mono text-xs uppercase tracking-widest text-[#f59e0b] mb-1.5">02.1 // Model-Agnostic UI Benchmarks</p>
-            <h3 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Other AI-Generated Portfolio Builds</h3>
-          </div>
-          <p class="font-mono text-xs text-neutral-400">Cloud &amp; Local LLM Iterations</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <!-- Variant 1: Pre-Edit Gemini -->
-          <a
-            href="./gemini-v1.html"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="spotlight-card group p-5 rounded-2xl bg-[#262626] border border-neutral-700 hover:border-[#f59e0b]/70 transition-all duration-200 flex flex-col justify-between"
-          >
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-[#171717] border border-neutral-700 text-[#f59e0b]">
-                  Gemini &middot; v1 Baseline
-                </span>
-                <svg class="w-4 h-4 text-neutral-500 group-hover:text-[#f59e0b] group-hover:translate-x-0.5 transition-all" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
-                </svg>
-              </div>
-              <h4 class="text-base font-bold text-white group-hover:text-[#f59e0b] transition-colors">
-                Pre-Edit Gemini Portfolio
-              </h4>
-              <p class="mt-2 text-xs text-neutral-400 leading-relaxed">
-                Initial cloud-generated architectural layout prior to manual refinements and hybrid blueprint components.
-              </p>
-            </div>
-            <div class="mt-4 pt-3 border-t border-neutral-700/70 font-mono text-[11px] text-neutral-300 group-hover:text-[#f59e0b] transition-colors">
-              View Live Build &rarr;
-            </div>
-          </a>
-
-          <!-- Variant 2: Qwen 3.5 9B Coder -->
-          <a
-            href="./qwen-3.5-9b.html"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="spotlight-card group p-5 rounded-2xl bg-[#262626] border border-neutral-700 hover:border-[#f59e0b]/70 transition-all duration-200 flex flex-col justify-between"
-          >
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-[#171717] border border-neutral-700 text-[#f59e0b]">
-                  Local LLM &middot; Qwen 3.5 9B
-                </span>
-                <svg class="w-4 h-4 text-neutral-500 group-hover:text-[#f59e0b] group-hover:translate-x-0.5 transition-all" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
-                </svg>
-              </div>
-              <h4 class="text-base font-bold text-white group-hover:text-[#f59e0b] transition-colors">
-                Qwen 3.5 9B Coder Portfolio
-              </h4>
-              <p class="mt-2 text-xs text-neutral-400 leading-relaxed">
-                Generated offline via local inference to benchmark dark-mode hierarchy, responsive grids, and Tailwind styling.
-              </p>
-            </div>
-            <div class="mt-4 pt-3 border-t border-neutral-700/70 font-mono text-[11px] text-neutral-300 group-hover:text-[#f59e0b] transition-colors">
-              View Live Build &rarr;
-            </div>
-          </a>
-
-          <!-- Variant 3: Qwen 2.5 7B Custom (Collab Model) -->
-          <a
-            href="./qwen-2.5-7b-custom.html"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="spotlight-card group p-5 rounded-2xl bg-[#262626] border border-neutral-700 hover:border-[#f59e0b]/70 transition-all duration-200 flex flex-col justify-between"
-          >
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-[#171717] border border-neutral-700 text-[#f59e0b]">
-                  Collab Model &middot; Qwen 2.5 7B
-                </span>
-                <svg class="w-4 h-4 text-neutral-500 group-hover:text-[#f59e0b] group-hover:translate-x-0.5 transition-all" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
-                </svg>
-              </div>
-              <h4 class="text-base font-bold text-white group-hover:text-[#f59e0b] transition-colors">
-                Qwen 2.5 7B Custom Portfolio
-              </h4>
-              <p class="mt-2 text-xs text-neutral-400 leading-relaxed">
-                Built using a custom-tuned local Qwen 2.5 7B Instruct model in a collaborative multi-model UI workflow.
-              </p>
-            </div>
-            <div class="mt-4 pt-3 border-t border-neutral-700/70 font-mono text-[11px] text-neutral-300 group-hover:text-[#f59e0b] transition-colors">
-              View Live Build &rarr;
-            </div>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Tech Stack Section -->
-    <section id="stack" class="py-20 sm:py-28 scroll-mt-16 border-b border-neutral-800/80">
-      <div class="reveal mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <p class="font-mono text-xs uppercase tracking-widest text-[#f59e0b] mb-2">03 // Capabilities</p>
-          <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Technical Arsenal</h2>
-        </div>
-        <p class="font-mono text-xs text-neutral-400">28 Production Technologies Across 4 Domains</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-
-        <!-- Backend -->
-        <div class="reveal spotlight-card p-7 rounded-2xl bg-[#262626] border border-neutral-700 hover:border-[#f59e0b]/60 transition-colors">
-          <div class="flex items-center justify-between mb-6">
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl bg-[#171717] border border-neutral-700 flex items-center justify-center text-[#f59e0b]">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M5.25 14.25h13.5m-13.5 0a3 3 0 01-3-3m3 3a3 3 0 100 6h13.5a3 3 0 100-6m-16.5-3a3 3 0 013-3h13.5a3 3 0 013 3m-19.5 0a4.5 4.5 0 01.9-2.7L5.737 5.1a3.375 3.375 0 012.7-1.35h7.126c1.062 0 2.062.5 2.7 1.35l2.587 3.45a4.5 4.5 0 01.9 2.7m0 0a3 3 0 01-3 3m0 3h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008zm-3 6h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008z" />
-                </svg>
-              </div>
-              <div>
-                <h3 class="text-lg font-bold text-white">Backend</h3>
-                <p class="font-mono text-[11px] text-neutral-400">APIs, Security &amp; Core Logic</p>
-              </div>
-            </div>
-            <span class="font-mono text-xs text-neutral-500">09</span>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-[#171717] text-neutral-200 border border-neutral-700 hover:border-[#f59e0b] hover:text-[#f59e0b] transition-colors">Python</span>
-            <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-[#171717] text-neutral-200 border border-neutral-700 hover:border-[#f59e0b] hover:text-[#f59e0b] transition-colors">Django</span>
-            <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-[#171717] text-neutral-200 border border-neutral-700 hover:border-[#f59e0b] hover:text-[#f59e0b] transition-colors">Django REST Framework</span>
-            <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-[#171717] text-neutral-200 border border-neutral-700 hover:border-[#f59e0b] hover:text-[#f59e0b] transition-colors">GeoDjango</span>
-            <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-[#171717] text-neutral-200 border border-neutral-700 hover:border-[#f59e0b] hover:text-[#f59e0b] transition-colors">Java</span>
-            <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-[#171717] text-neutral-200 border border-neutral-700 hover:border-[#f59e0b] hover:text-[#f59e0b] transition-colors">Spring Boot</span>
-            <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-[#171717] text-neutral-200 border border-neutral-700 hover:border-[#f59e0b] hover:text-[#f59e0b] transition-colors">C#/.NET</span>
-            <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-[#171717] text-neutral-200 border border-neutral-700 hover:border-[#f59e0b] hover:text-[#f59e0b] transition-colors">Node.js</span>
-            <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-[#171717] text-neutral-200 border border-neutral-700 hover:border-[#f59e0b] hover:text-[#f59e0b] transition-colors">Express.js</span>
-          </div>
-        </div>
-
-        <!-- Frontend & Mobile -->
-        <div class="reveal spotlight-card p-7 rounded-2xl bg-[#262626] border border-neutral-700 hover:border-[#f59e0b]/60 transition-colors">
-          <div class="flex items-center justify-between mb-6">
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl bg-[#171717] border border-neutral-700 flex items-center justify-center text-[#f59e0b]">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3" />
-                </svg>
-              </div>
-              <div>
-                <h3 class="text-lg font-bold text-white">Frontend &amp; Mobile</h3>
-                <p class="font-mono text-[11px] text-neutral-400">Cross-Platform &amp; Web Interfaces</p>
-              </div>
-            </div>
-            <span class="font-mono text-xs text-neutral-500">06</span>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-[#171717] text-neutral-200 border border-neutral-700 hover:border-[#f59e0b] hover:text-[#f59e0b] transition-colors">React (Vite)</span>
-            <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-[#171717] text-neutral-200 border border-neutral-700 hover:border-[#f59e0b] hover:text-[#f59e0b] transition-colors">TypeScript</span>
-            <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-[#171717] text-neutral-200 border border-neutral-700 hover:border-[#f59e0b] hover:text-[#f59e0b] transition-colors">Tailwind CSS</span>
-            <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-[#171717] text-neutral-200 border border-neutral-700 hover:border-[#f59e0b] hover:text-[#f59e0b] transition-colors">Flutter</span>
-            <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-[#171717] text-neutral-200 border border-neutral-700 hover:border-[#f59e0b] hover:text-[#f59e0b] transition-colors">Dart</span>
-            <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-[#171717] text-neutral-200 border border-neutral-700 hover:border-[#f59e0b] hover:text-[#f59e0b] transition-colors">React Native (Expo)</span>
-          </div>
-        </div>
-
-        <!-- Data & Cloud -->
-        <div class="reveal spotlight-card p-7 rounded-2xl bg-[#262626] border border-neutral-700 hover:border-[#f59e0b]/60 transition-colors">
-          <div class="flex items-center justify-between mb-6">
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl bg-[#171717] border border-neutral-700 flex items-center justify-center text-[#f59e0b]">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15a4.5 4.5 0 004.5 4.5H18a3.75 3.75 0 001.332-7.257 3 3 0 00-3.758-3.848 5.25 5.25 0 00-10.233 2.33A4.502 4.502 0 002.25 15z" />
-                </svg>
-              </div>
-              <div>
-                <h3 class="text-lg font-bold text-white">Data &amp; Cloud</h3>
-                <p class="font-mono text-[11px] text-neutral-400">Storage, Geospatial &amp; Infrastructure</p>
-              </div>
-            </div>
-            <span class="font-mono text-xs text-neutral-500">09</span>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-[#171717] text-neutral-200 border border-neutral-700 hover:border-[#f59e0b] hover:text-[#f59e0b] transition-colors">PostgreSQL</span>
-            <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-[#171717] text-neutral-200 border border-neutral-700 hover:border-[#f59e0b] hover:text-[#f59e0b] transition-colors">PostGIS</span>
-            <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-[#171717] text-neutral-200 border border-neutral-700 hover:border-[#f59e0b] hover:text-[#f59e0b] transition-colors">Redis</span>
-            <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-[#171717] text-neutral-200 border border-neutral-700 hover:border-[#f59e0b] hover:text-[#f59e0b] transition-colors">Qdrant</span>
-            <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-[#171717] text-neutral-200 border border-neutral-700 hover:border-[#f59e0b] hover:text-[#f59e0b] transition-colors">Cloudflare R2</span>
-            <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-[#171717] text-neutral-200 border border-neutral-700 hover:border-[#f59e0b] hover:text-[#f59e0b] transition-colors">Docker</span>
-            <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-[#171717] text-neutral-200 border border-neutral-700 hover:border-[#f59e0b] hover:text-[#f59e0b] transition-colors">Kubernetes</span>
-            <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-[#171717] text-neutral-200 border border-neutral-700 hover:border-[#f59e0b] hover:text-[#f59e0b] transition-colors">Nginx</span>
-            <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-[#171717] text-neutral-200 border border-neutral-700 hover:border-[#f59e0b] hover:text-[#f59e0b] transition-colors">AWS</span>
-          </div>
-        </div>
-
-        <!-- Tools & AI -->
-        <div class="reveal spotlight-card p-7 rounded-2xl bg-[#262626] border border-neutral-700 hover:border-[#f59e0b]/60 transition-colors">
-          <div class="flex items-center justify-between mb-6">
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl bg-[#171717] border border-neutral-700 flex items-center justify-center text-[#f59e0b]">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 3v1.5M4.5 8.25H3m18 0h-1.5M4.5 12H3m18 0h-1.5m-15 3.75H3m18 0h-1.5M8.25 19.5V21M12 3v1.5m0 15V21m3.75-18v1.5m0 15V21m-9-1.5h10.5a2.25 2.25 0 002.25-2.25V6.75a2.25 2.25 0 00-2.25-2.25H6.75A2.25 2.25 0 004.5 6.75v10.5a2.25 2.25 0 002.25 2.25zm.75-12h9v9h-9v-9z" />
-                </svg>
-              </div>
-              <div>
-                <h3 class="text-lg font-bold text-white">Tools &amp; AI</h3>
-                <p class="font-mono text-[11px] text-neutral-400">Local Inference &amp; Dev Workflow</p>
-              </div>
-            </div>
-            <span class="font-mono text-xs text-neutral-500">04</span>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-[#171717] text-neutral-200 border border-neutral-700 hover:border-[#f59e0b] hover:text-[#f59e0b] transition-colors">Local LLMs (Ollama, llama.cpp)</span>
-            <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-[#171717] text-neutral-200 border border-neutral-700 hover:border-[#f59e0b] hover:text-[#f59e0b] transition-colors">Git/GitHub</span>
-            <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-[#171717] text-neutral-200 border border-neutral-700 hover:border-[#f59e0b] hover:text-[#f59e0b] transition-colors">Linux/WSL2</span>
-            <span class="px-3 py-1.5 text-xs font-medium rounded-lg bg-[#171717] text-neutral-200 border border-neutral-700 hover:border-[#f59e0b] hover:text-[#f59e0b] transition-colors">Postman</span>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="py-20 sm:py-28 scroll-mt-16">
-      <div class="reveal spotlight-card relative rounded-3xl bg-[#262626] border border-neutral-700 p-8 sm:p-12 lg:p-14 overflow-hidden">
-        <!-- Subtle Decorative Glow -->
-        <div class="absolute -bottom-24 -right-24 w-72 h-72 rounded-full bg-[#f59e0b]/10 blur-3xl pointer-events-none" aria-hidden="true"></div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div class="lg:col-span-7">
-            <p class="font-mono text-xs uppercase tracking-widest text-[#f59e0b] mb-3">04 // Contact</p>
-            <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight leading-tight">
-              Ready to architect your next system?
-            </h2>
-            <p class="mt-4 text-sm sm:text-base text-neutral-300 leading-relaxed max-w-xl">
-              Open to technical partnerships, SaaS architecture consultations, and senior backend or full-stack engineering opportunities.
+            <h3 class="text-lg font-bold tracking-tight text-white leading-snug">Project Sparkl (Sparkl POS)</h3>
+            <p class="mt-2.5 text-sm text-neutral-300 leading-relaxed">
+              Offline-first car wash Point-of-Sale SaaS featuring Yoco/PayFast payment integrations and automatic license plate recognition (ALPR).
             </p>
-
-            <!-- Email Action Row -->
-            <div class="mt-8 flex flex-wrap items-center gap-3">
-              <a
-                href="mailto:dellabrentraolane@gmail.com"
-                class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#f59e0b] text-[#171717] font-semibold text-sm hover:bg-amber-400 transition-all duration-200 shadow-[0_0_25px_rgba(245,158,11,0.2)] focus:outline-none focus:ring-2 focus:ring-[#f59e0b] focus:ring-offset-2 focus:ring-offset-[#262626]"
-              >
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
-                </svg>
-                <span>dellabrentraolane@gmail.com</span>
-              </a>
-
-              <button
-                id="copy-email-btn"
-                type="button"
-                class="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl bg-[#171717] text-neutral-200 font-mono text-xs font-medium border border-neutral-700 hover:border-[#f59e0b] hover:text-[#f59e0b] transition-colors focus:outline-none focus:ring-2 focus:ring-[#f59e0b]"
-                aria-label="Copy email address"
-              >
-                <svg id="copy-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
-                </svg>
-                <svg id="check-icon" class="w-4 h-4 hidden text-[#f59e0b]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
-                </svg>
-                <span id="copy-label">Copy</span>
-              </button>
+            <div class="mt-4 flex flex-wrap gap-1.5">
+              <span class="badge badge-backend">Django, DRF</span>
+              <span class="badge badge-frontend">Flutter</span>
+              <span class="badge badge-data">PostgreSQL, ALPR</span>
             </div>
           </div>
-
-          <!-- Direct Social Cards -->
-          <div class="lg:col-span-5 flex flex-col gap-3">
-            <a
-              href="https://github.com/fRanklinscoT"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="group flex items-center justify-between p-4 rounded-xl bg-[#171717] border border-neutral-700 hover:border-[#f59e0b] transition-all duration-200"
-            >
-              <div class="flex items-center gap-3.5">
-                <div class="w-10 h-10 rounded-lg bg-[#262626] border border-neutral-700 flex items-center justify-center text-white group-hover:text-[#f59e0b] transition-colors">
-                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
-                  </svg>
-                </div>
-                <div>
-                  <div class="text-sm font-semibold text-white group-hover:text-[#f59e0b] transition-colors">GitHub</div>
-                  <div class="font-mono text-xs text-neutral-400">@fRanklinscoT</div>
-                </div>
-              </div>
-              <svg class="w-4 h-4 text-neutral-500 group-hover:text-[#f59e0b] group-hover:translate-x-0.5 transition-all" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
-              </svg>
-            </a>
-
-            <a
-              href="https://www.linkedin.com/in/della-brent-franklin-raolane"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="group flex items-center justify-between p-4 rounded-xl bg-[#171717] border border-neutral-700 hover:border-[#f59e0b] transition-all duration-200"
-            >
-              <div class="flex items-center gap-3.5">
-                <div class="w-10 h-10 rounded-lg bg-[#262626] border border-neutral-700 flex items-center justify-center text-white group-hover:text-[#f59e0b] transition-colors">
-                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
-                  </svg>
-                </div>
-                <div>
-                  <div class="text-sm font-semibold text-white group-hover:text-[#f59e0b] transition-colors">LinkedIn</div>
-                  <div class="font-mono text-xs text-neutral-400">Della Brent Franklin Raolane</div>
-                </div>
-              </div>
-              <svg class="w-4 h-4 text-neutral-500 group-hover:text-[#f59e0b] group-hover:translate-x-0.5 transition-all" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
-              </svg>
-            </a>
+          <div class="mt-6 pt-3 border-t border-neutral-700/60 flex justify-end">
+            <a href="#" class="text-xs font-semibold uppercase tracking-wider text-amber-400 hover:text-amber-300 transition-colors">View Project &rarr;</a>
           </div>
-        </div>
+        </article>
+
+        <article class="bg-neutral-800 border border-neutral-700/80 p-6 rounded-xl flex flex-col justify-between hover:border-amber-500/50 transition-colors">
+          <div>
+            <h3 class="text-lg font-bold tracking-tight text-white leading-snug">AMTS (Applicant Management &amp; Tracking System)</h3>
+            <p class="mt-2.5 text-sm text-neutral-300 leading-relaxed">
+              POPIA-compliant recruitment platform engineered with GIN-indexed JSONB skill extraction and automated CV lifecycle management.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-1.5">
+              <span class="badge badge-backend">Django</span>
+              <span class="badge badge-frontend">React (Vite)</span>
+              <span class="badge badge-data">PostgreSQL, Redis</span>
+              <span class="badge badge-tools">Cloudflare R2</span>
+            </div>
+          </div>
+          <div class="mt-6 pt-3 border-t border-neutral-700/60 flex justify-end">
+            <a href="#" class="text-xs font-semibold uppercase tracking-wider text-amber-400 hover:text-amber-300 transition-colors">View Project &rarr;</a>
+          </div>
+        </article>
+
+        <article class="bg-neutral-800 border border-neutral-700/80 p-6 rounded-xl flex flex-col justify-between hover:border-amber-500/50 transition-colors">
+          <div>
+            <h3 class="text-lg font-bold tracking-tight text-white leading-snug">IllumiPrism</h3>
+            <p class="mt-2.5 text-sm text-neutral-300 leading-relaxed">
+              Headless multi-tenant ERP platform designed for small businesses and incubator ecosystems.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-1.5">
+              <span class="badge badge-backend">Frappe, ERPNext API</span>
+              <span class="badge badge-frontend">React (Vite)</span>
+            </div>
+          </div>
+          <div class="mt-6 pt-3 border-t border-neutral-700/60 flex justify-end">
+            <a href="#" class="text-xs font-semibold uppercase tracking-wider text-amber-400 hover:text-amber-300 transition-colors">View Project &rarr;</a>
+          </div>
+        </article>
       </div>
     </section>
 
+    <section id="tech-stack" class="max-w-5xl mx-auto py-14 border-t border-neutral-800">
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-8">Tech Stack</h2>
+      <div class="flex flex-wrap items-center justify-center gap-2.5">
+        <span class="badge badge-backend">Python, Django, DRF, GeoDjango</span>
+        <span class="badge badge-frontend">React (Vite), TypeScript, Tailwind CSS</span>
+        <span class="badge badge-frontend">Flutter, Dart</span>
+        <span class="badge badge-data">PostgreSQL, PostGIS, Redis, Qdrant</span>
+        <span class="badge badge-data">Cloudflare R2, Docker, Kubernetes, Nginx</span>
+        <span class="badge badge-tools">Git/GitHub, Linux/WSL2, Postman</span>
+        <span class="badge badge-tools">Local LLMs (Ollama, llama.cpp)</span>
+      </div>
+    </section>
+
+    <section id="contact" class="max-w-4xl mx-auto py-14 border-t border-neutral-800 text-center">
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-6">Get in Touch</h2>
+      <a href="mailto:dellabrentraolane@gmail.com" class="text-xl sm:text-2xl font-bold tracking-tight text-amber-400 hover:text-amber-300 transition-colors break-all">
+        dellabrentraolane@gmail.com
+      </a>
+      <div class="mt-6 flex items-center justify-center space-x-6 text-sm font-medium text-neutral-300">
+        <a href="https://github.com/fRanklinscoT" target="_blank" rel="noopener noreferrer" class="hover:text-amber-400 transition-colors">GitHub</a>
+        <a href="https://www.linkedin.com/in/della-brent-franklin-raolane/" target="_blank" rel="noopener noreferrer" class="hover:text-amber-400 transition-colors">LinkedIn</a>
+      </div>
+      <footer class="mt-10 pt-6 border-t border-neutral-800/80">
+        <p class="font-mono text-xs text-neutral-400">&copy; 2026 Della Raolane. All rights reserved.</p>
+      </footer>
+    </section>
   </main>
 
-  <!-- Minimal Technical Footer -->
-  <footer class="border-t border-neutral-800/90 mt-6">
-    <div class="max-w-6xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-400">
-      <div class="flex items-center gap-2">
-        <span class="w-2 h-2 rounded-sm bg-[#f59e0b]" aria-hidden="true"></span>
-        <span>&copy; <span id="current-year">2026</span> Della Brent Raolane &middot; Illumidev Solutions</span>
-      </div>
-      <div class="flex items-center gap-5 font-mono text-[11px]">
-        <span id="local-time" class="text-neutral-400">SAST --:--</span>
-        <a href="#top" class="text-neutral-300 hover:text-[#f59e0b] transition-colors">Back to top &uarr;</a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Toast Notification -->
-  <div
-    id="toast"
-    role="status"
-    aria-live="polite"
-    class="fixed bottom-6 right-6 z-50 translate-y-16 opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2.5 px-4 py-3 rounded-xl bg-[#262626] border border-[#f59e0b]/60 text-white text-xs font-medium shadow-2xl"
-  >
-    <span class="w-2 h-2 rounded-full bg-[#f59e0b]"></span>
-    <span>Email copied to clipboard</span>
-  </div>
-
   <script>
-    (function () {
-      // 1. Dynamic Year & Local SAST Time
-      const yearEl = document.getElementById('current-year');
-      if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-      const timeEl = document.getElementById('local-time');
-      function updateSASTClock() {
-        if (!timeEl) return;
-        try {
-          const formatted = new Intl.DateTimeFormat('en-ZA', {
-            timeZone: 'Africa/Johannesburg',
-            hour: '2-digit',
-            minute: '2-digit',
-            hour12: false,
-          }).format(new Date());
-          timeEl.textContent = 'SAST ' + formatted;
-        } catch (e) {
-          timeEl.textContent = 'UTC+2 SAST';
+    document.getElementById('mobile-menu').addEventListener('click', () => {
+      const navbar = document.querySelector('nav');
+      navbar.classList.toggle('bg-opacity-80');
+      navbar.classList.toggle('shadow-lg');
+      navbar.classList.toggle('shadow-none');
+      navbar.classList.toggle('py-4');
+      navbar.classList.toggle('py-3.5');
+    });
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth' });
         }
-      }
-      updateSASTClock();
-      setInterval(updateSASTClock, 30000);
-
-      // 2. Mobile Menu Toggle
-      const menuBtn = document.getElementById('mobile-menu-btn');
-      const mobileMenu = document.getElementById('mobile-menu');
-      const iconOpen = document.getElementById('menu-icon-open');
-      const iconClose = document.getElementById('menu-icon-close');
-      const mobileLinks = document.querySelectorAll('.mobile-nav-link');
-
-      function setMenuState(open) {
-        if (!mobileMenu || !menuBtn) return;
-        mobileMenu.classList.toggle('hidden', !open);
-        iconOpen.classList.toggle('hidden', open);
-        iconClose.classList.toggle('hidden', !open);
-        menuBtn.setAttribute('aria-expanded', String(open));
-      }
-
-      if (menuBtn && mobileMenu) {
-        menuBtn.addEventListener('click', function () {
-          setMenuState(mobileMenu.classList.contains('hidden'));
-        });
-
-        mobileLinks.forEach(function (link) {
-          link.addEventListener('click', function () {
-            setMenuState(false);
-          });
-        });
-
-        document.addEventListener('keydown', function (event) {
-          if (event.key === 'Escape' && !mobileMenu.classList.contains('hidden')) {
-            setMenuState(false);
-            menuBtn.focus();
-          }
-        });
-      }
-
-      // 3. Scroll Progress Bar & Scroll-Spy Active Nav
-      const progressBar = document.getElementById('scroll-progress');
-      const sections = document.querySelectorAll('section[id]');
-      const navLinks = document.querySelectorAll('.nav-link[data-nav]');
-
-      function onScroll() {
-        const scrollTop = window.scrollY;
-        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        if (progressBar && docHeight > 0) {
-          progressBar.style.width = Math.min(100, (scrollTop / docHeight) * 100) + '%';
-        }
-
-        let currentId = '';
-        sections.forEach(function (section) {
-          const rect = section.getBoundingClientRect();
-          if (rect.top <= 160) {
-            currentId = section.getAttribute('id');
-          }
-        });
-
-        navLinks.forEach(function (link) {
-          link.classList.toggle('active', link.getAttribute('data-nav') === currentId);
-        });
-      }
-
-      window.addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
-
-      // 4. Interactive Hero Console Tabs
-      const consoleTabs = document.querySelectorAll('.console-tab-btn');
-      const panelTopology = document.getElementById('console-panel-topology');
-      const panelProfile = document.getElementById('console-panel-profile');
-
-      consoleTabs.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          const target = btn.getAttribute('data-console-tab');
-          consoleTabs.forEach(function (b) {
-            const isActive = b === btn;
-            b.setAttribute('aria-selected', String(isActive));
-            b.classList.toggle('bg-[#f59e0b]', isActive);
-            b.classList.toggle('text-[#171717]', isActive);
-            b.classList.toggle('text-neutral-400', !isActive);
-          });
-          if (panelTopology && panelProfile) {
-            panelTopology.classList.toggle('hidden', target !== 'topology');
-            panelProfile.classList.toggle('hidden', target !== 'profile');
-          }
-        });
       });
-
-      // 5. Project Category Filtering
-      const filterBtns = document.querySelectorAll('.filter-btn');
-      const projectCards = document.querySelectorAll('.project-card');
-
-      filterBtns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          const filter = btn.getAttribute('data-filter');
-          filterBtns.forEach(function (b) {
-            const active = b === btn;
-            b.classList.toggle('bg-[#f59e0b]', active);
-            b.classList.toggle('text-[#171717]', active);
-            b.classList.toggle('font-semibold', active);
-            b.classList.toggle('text-neutral-300', !active);
-            b.classList.toggle('font-medium', !active);
-          });
-
-          projectCards.forEach(function (card) {
-            const matches = filter === 'all' || card.getAttribute('data-category') === filter;
-            card.classList.toggle('hidden', !matches);
-          });
-        });
-      });
-
-      // 6. Mouse-Tracking Spotlight Physics
-      const spotlightCards = document.querySelectorAll('.spotlight-card');
-      spotlightCards.forEach(function (card) {
-        card.addEventListener('mousemove', function (e) {
-          const rect = card.getBoundingClientRect();
-          card.style.setProperty('--mouse-x', e.clientX - rect.left + 'px');
-          card.style.setProperty('--mouse-y', e.clientY - rect.top + 'px');
-        });
-      });
-
-      // 7. Scroll Reveal via IntersectionObserver
-      const revealItems = document.querySelectorAll('.reveal');
-      if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver(
-          function (entries) {
-            entries.forEach(function (entry) {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('is-visible');
-                observer.unobserve(entry.target);
-              }
-            });
-          },
-          { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
-        );
-        revealItems.forEach(function (el) {
-          observer.observe(el);
-        });
-      } else {
-        revealItems.forEach(function (el) {
-          el.classList.add('is-visible');
-        });
-      }
-
-      // 8. One-Click Email Copy with Toast Feedback
-      const copyBtn = document.getElementById('copy-email-btn');
-      const copyIcon = document.getElementById('copy-icon');
-      const checkIcon = document.getElementById('check-icon');
-      const copyLabel = document.getElementById('copy-label');
-      const toast = document.getElementById('toast');
-      let toastTimer;
-
-      function showToast() {
-        if (!toast) return;
-        toast.classList.remove('translate-y-16', 'opacity-0');
-        toast.classList.add('translate-y-0', 'opacity-100');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () {
-          toast.classList.add('translate-y-16', 'opacity-0');
-          toast.classList.remove('translate-y-0', 'opacity-100');
-        }, 2400);
-      }
-
-      if (copyBtn) {
-        copyBtn.addEventListener('click', function () {
-          const email = 'dellabrentraolane@gmail.com';
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(email).catch(function () {});
-          }
-          if (copyIcon && checkIcon && copyLabel) {
-            copyIcon.classList.add('hidden');
-            checkIcon.classList.remove('hidden');
-            copyLabel.textContent = 'Copied';
-            setTimeout(function () {
-              copyIcon.classList.remove('hidden');
-              checkIcon.classList.add('hidden');
-              copyLabel.textContent = 'Copy';
-            }, 2200);
-          }
-          showToast();
-        });
-      }
-    })();
+    });
   </script>
 </body>
 </html>
