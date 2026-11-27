@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <title>Della Raolane | Full-Stack Engineer</title>
+  <style type="text/tailwindcss">
+    .badge {
+      @apply inline-flex items-center px-2.5 py-1 rounded-md font-mono text-xs font-medium tracking-tight border border-neutral-700;
+    }
+    .badge-backend {
+      @apply bg-neutral-900 text-neutral-100;
+    }
+    .badge-frontend {
+      @apply bg-neutral-900 text-neutral-100;
+    }
+    .badge-data {
+      @apply bg-neutral-900 text-neutral-100;
+    }
+    .badge-tools {
+      @apply bg-neutral-900 text-neutral-100;
+    }
+  </style>
+</head>
+<body class="bg-neutral-900 text-neutral-300 font-sans antialiased leading-relaxed selection:bg-amber-500 selection:text-neutral-950">
+  <nav class="fixed top-0 inset-x-0 bg-neutral-800/95 backdrop-blur border-b border-neutral-700/80 px-6 py-3.5 z-50">
+    <div class="max-w-6xl mx-auto flex justify-between items-center">
+      <a href="#hero" class="text-lg sm:text-xl font-bold tracking-tight text-white">Della Raolane</a>
+      <div class="hidden md:flex items-center space-x-6 text-sm font-medium text-neutral-300">
+        <a href="#about" class="hover:text-amber-400 transition-colors">About</a>
+        <a href="#projects" class="hover:text-amber-400 transition-colors">Projects</a>
+        <a href="#tech-stack" class="hover:text-amber-400 transition-colors">Stack</a>
+        <a href="#contact" class="hover:text-amber-400 transition-colors">Contact</a>
+      </div>
+      <button id="mobile-menu" type="button" class="md:hidden text-neutral-200 hover:text-amber-400 focus:outline-none" aria-label="Toggle menu">
+        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+          <path fill-rule="evenodd" d="M4 5h16a1 1 0 0 1 0 2H4a1 1 0 0 1 0-2zm0 6h16a1 1 0 0 1 0 2H4a1 1 0 0 1 0-2zm0 6h16a1 1 0 0 1 0 2H4a1 1 0 0 1 0-2z"/>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <main class="pt-24 px-6">
+    <section id="hero" class="max-w-4xl mx-auto text-center py-14 sm:py-20">
+      <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.12]">
+        Della Brent Raolane
+      </h1>
+      <h2 class="mt-3 text-lg sm:text-xl font-semibold tracking-tight text-amber-400">
+        Founder, CEO &amp; Lead Systems Architect — Illumidev Solutions
+      </h2>
+      <p class="mt-5 max-w-2xl mx-auto text-base sm:text-lg text-neutral-300 leading-relaxed">
+        Full-Stack, Backend &amp; Cloud Engineer architecting offline-first SaaS platforms, geospatial tracking systems, and local AI workflows.
+      </p>
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+        <a href="#projects" class="px-6 py-3 bg-amber-500 text-neutral-950 text-sm font-semibold rounded-lg hover:bg-amber-400 transition-colors">
+          View Projects
+        </a>
+        <a href="mailto:dellabrentraolane@gmail.com" class="px-6 py-3 border border-amber-500/80 text-amber-400 text-sm font-semibold rounded-lg hover:bg-amber-500 hover:text-neutral-950 transition-colors">
+          Contact Me
+        </a>
+      </div>
+    </section>
+
+    <section id="about" class="max-w-5xl mx-auto py-14 border-t border-neutral-800">
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-4">About Me</h2>
+      <p class="max-w-3xl text-base text-neutral-300 leading-relaxed">
+        Computer Science graduate from Tshwane University of Technology (TUT) and founder of Illumidev Solutions (Pty) Ltd, where I lead systems architecture and mentor a cohort of 14 software development interns. With hands-on engineering experience across backend security, API design, and full-stack delivery at Cybaug, ICEP, and RYNtech Solutions, I focus on building resilient, real-world software from the ground up.
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-10">
+        <div class="bg-neutral-800/80 border border-neutral-700/70 rounded-xl p-5 text-center">
+          <p class="text-3xl font-extrabold tracking-tight text-white">14+</p>
+          <p class="mt-1 text-sm font-medium text-neutral-400">Interns Mentored</p>
+        </div>
+        <div class="bg-neutral-800/80 border border-neutral-700/70 rounded-xl p-5 text-center">
+          <p class="text-3xl font-extrabold tracking-tight text-white">4+</p>
+          <p class="mt-1 text-sm font-medium text-neutral-400">Core Platforms Architected</p>
+        </div>
+        <div class="bg-neutral-800/80 border border-neutral-700/70 rounded-xl p-5 text-center">
+          <p class="text-3xl font-extrabold tracking-tight text-amber-400">TUT</p>
+          <p class="mt-1 text-sm font-medium text-neutral-400">Computer Science Graduate</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="max-w-6xl mx-auto py-14 border-t border-neutral-800">
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-8">Selected Projects</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <article class="bg-neutral-800 border border-neutral-700/80 p-6 rounded-xl flex flex-col justify-between hover:border-amber-500/50 transition-colors">
+          <div>
+            <h3 class="text-lg font-bold tracking-tight text-white leading-snug">IllumiNexus (IllumiEclocker)</h3>
+            <p class="mt-2.5 text-sm text-neutral-300 leading-relaxed">
+              Offline-capable geofenced workforce attendance and spatial tracking platform with automated time-tracking workflows.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-1.5">
+              <span class="badge badge-backend">Django, GeoDjango</span>
+              <span class="badge badge-frontend">Flutter</span>
+              <span class="badge badge-data">PostgreSQL, PostGIS</span>
+              <span class="badge badge-tools">Redis, Mapbox</span>
+            </div>
+          </div>
+          <div class="mt-6 pt-3 border-t border-neutral-700/60 flex justify-end">
+            <a href="#" class="text-xs font-semibold uppercase tracking-wider text-amber-400 hover:text-amber-300 transition-colors">View Project &rarr;</a>
+          </div>
+        </article>
+
+        <article class="bg-neutral-800 border border-neutral-700/80 p-6 rounded-xl flex flex-col justify-between hover:border-amber-500/50 transition-colors">
+          <div>
+            <h3 class="text-lg font-bold tracking-tight text-white leading-snug">Project Sparkl (Sparkl POS)</h3>
+            <p class="mt-2.5 text-sm text-neutral-300 leading-relaxed">
+              Offline-first car wash Point-of-Sale SaaS featuring Yoco/PayFast payment integrations and automatic license plate recognition (ALPR).
+            </p>
+            <div class="mt-4 flex flex-wrap gap-1.5">
+              <span class="badge badge-backend">Django, DRF</span>
+              <span class="badge badge-frontend">Flutter</span>
+              <span class="badge badge-data">PostgreSQL, ALPR</span>
+            </div>
+          </div>
+          <div class="mt-6 pt-3 border-t border-neutral-700/60 flex justify-end">
+            <a href="#" class="text-xs font-semibold uppercase tracking-wider text-amber-400 hover:text-amber-300 transition-colors">View Project &rarr;</a>
+          </div>
+        </article>
+
+        <article class="bg-neutral-800 border border-neutral-700/80 p-6 rounded-xl flex flex-col justify-between hover:border-amber-500/50 transition-colors">
+          <div>
+            <h3 class="text-lg font-bold tracking-tight text-white leading-snug">AMTS (Applicant Management &amp; Tracking System)</h3>
+            <p class="mt-2.5 text-sm text-neutral-300 leading-relaxed">
+              POPIA-compliant recruitment platform engineered with GIN-indexed JSONB skill extraction and automated CV lifecycle management.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-1.5">
+              <span class="badge badge-backend">Django</span>
+              <span class="badge badge-frontend">React (Vite)</span>
+              <span class="badge badge-data">PostgreSQL, Redis</span>
+              <span class="badge badge-tools">Cloudflare R2</span>
+            </div>
+          </div>
+          <div class="mt-6 pt-3 border-t border-neutral-700/60 flex justify-end">
+            <a href="#" class="text-xs font-semibold uppercase tracking-wider text-amber-400 hover:text-amber-300 transition-colors">View Project &rarr;</a>
+          </div>
+        </article>
+
+        <article class="bg-neutral-800 border border-neutral-700/80 p-6 rounded-xl flex flex-col justify-between hover:border-amber-500/50 transition-colors">
+          <div>
+            <h3 class="text-lg font-bold tracking-tight text-white leading-snug">IllumiPrism</h3>
+            <p class="mt-2.5 text-sm text-neutral-300 leading-relaxed">
+              Headless multi-tenant ERP platform designed for small businesses and incubator ecosystems.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-1.5">
+              <span class="badge badge-backend">Frappe, ERPNext API</span>
+              <span class="badge badge-frontend">React (Vite)</span>
+            </div>
+          </div>
+          <div class="mt-6 pt-3 border-t border-neutral-700/60 flex justify-end">
+            <a href="#" class="text-xs font-semibold uppercase tracking-wider text-amber-400 hover:text-amber-300 transition-colors">View Project &rarr;</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="tech-stack" class="max-w-5xl mx-auto py-14 border-t border-neutral-800">
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-8">Tech Stack</h2>
+      <div class="flex flex-wrap items-center justify-center gap-2.5">
+        <span class="badge badge-backend">Python, Django, DRF, GeoDjango</span>
+        <span class="badge badge-frontend">React (Vite), TypeScript, Tailwind CSS</span>
+        <span class="badge badge-frontend">Flutter, Dart</span>
+        <span class="badge badge-data">PostgreSQL, PostGIS, Redis, Qdrant</span>
+        <span class="badge badge-data">Cloudflare R2, Docker, Kubernetes, Nginx</span>
+        <span class="badge badge-tools">Git/GitHub, Linux/WSL2, Postman</span>
+        <span class="badge badge-tools">Local LLMs (Ollama, llama.cpp)</span>
+      </div>
+    </section>
+
+    <section id="contact" class="max-w-4xl mx-auto py-14 border-t border-neutral-800 text-center">
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-6">Get in Touch</h2>
+      <a href="mailto:dellabrentraolane@gmail.com" class="text-xl sm:text-2xl font-bold tracking-tight text-amber-400 hover:text-amber-300 transition-colors break-all">
+        dellabrentraolane@gmail.com
+      </a>
+      <div class="mt-6 flex items-center justify-center space-x-6 text-sm font-medium text-neutral-300">
+        <a href="https://github.com/fRanklinscoT" target="_blank" rel="noopener noreferrer" class="hover:text-amber-400 transition-colors">GitHub</a>
+        <a href="https://www.linkedin.com/in/della-brent-franklin-raolane/" target="_blank" rel="noopener noreferrer" class="hover:text-amber-400 transition-colors">LinkedIn</a>
+      </div>
+      <footer class="mt-10 pt-6 border-t border-neutral-800/80">
+        <p class="font-mono text-xs text-neutral-400">&copy; 2026 Della Raolane. All rights reserved.</p>
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById('mobile-menu').addEventListener('click', () => {
+      const navbar = document.querySelector('nav');
+      navbar.classList.toggle('bg-opacity-80');
+      navbar.classList.toggle('shadow-lg');
+      navbar.classList.toggle('shadow-none');
+      navbar.classList.toggle('py-4');
+      navbar.classList.toggle('py-3.5');
+    });
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
